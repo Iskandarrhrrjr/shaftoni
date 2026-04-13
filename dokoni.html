@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaftoli Market</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0 ;
+            background-color: #e0f7e0;
+        }
+        header {
+            background-color: #1b5e20;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 15px 15px;
+        }
+        nav {
+            background-color: #2e7d32;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        nav ul li {
+            margin: 0;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 25px;
+        }
+        .product {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .add-product-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 65px;
+            height: 65px;
+            background-color: #1b5e20;
+            color: white;
+            border-radius: 50%;
+            font-size: 38px;
+            text-align: center;
+            line-height: 65px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s;
+            z-index: 100;
+        }
+        .add-product-btn:hover {
+            background-color: #145a17;
+        }
+        .add-product-form {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            width: 320px;
+            text-align: center;
+            z-index: 1000;
+        }
+        .add-product-form input, .add-product-form textarea, .add-product-form select {
+            width: 100%;
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #145a17;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>Shaftoli Market</header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link active" data-section="home">Bosh sahifa</a></li>
+            <li><a href="#" class="nav-link" data-section="products">Mahsulotlar</a></li>
+            <li><a href="#" class="nav-link" data-section="sales">Aksiyalar</a></li>
+            <li><a href="#" class="nav-link" data-section="about">Biz haqimizda</a></li>
+            <li><a href="#" class="nav-link" data-section="contact">Aloqa</a></li>
+        </ul>
+    </nav>
+    
+    <div class="add-product-btn" onclick="showProductForm()">+</div>
+    
+    <!-- Sahifalar -->
+    <div id="home" class="section active">
+        <div class="container" id="products">
+            <!-- Mahsulotlar bu yerda -->
+        </div>
+    </div>
+
+    <div id="products" class="section">
+        <div class="container">
+            <h2 style="text-align: center; width: 100%; color: #1b5e20;">Barcha Mahsulotlar</h2>
+            <!-- Barcha mahsulotlar bu yerda -->
+        </div>
+    </div>
+
+    <div id="sales" class="section">
+        <div class="container">
+            <h2 style="text-align: center; width: 100%; color: #1b5e20;">Aksiyadagi Mahsulotlar</h2>
+            <!-- Aksiyadagi mahsulotlar bu yerda -->
+        </div>
+    </div>
+
+    <div id="about" class="section">
+        <div style="max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <h2 style="color: #1b5e20; text-align: center;">Biz haqimizda</h2>
+            <p style="line-height: 1.6; font-size: 16px;">
+                Shaftoli Market - bu eng yaxshi mahsulotlarni eng arzon narxlarda taqdim etadigan ishonchli do'kon.
+                Biz mijozlarimizga yuqori sifatli mahsulotlarni qulay narxlarda yetkazib berishga intilamiz.
+            </p>
+        </div>
+    </div>
+
+    <div id="contact" class="section">
+        <div style="max-width: 600px; margin: 40px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            <h2 style="color: #1b5e20; text-align: center;">Aloqa</h2>
+            <p style="text-align: center; font-size: 16px;">
+                📞 Telefon: +998 90 123 45 67<br>
+                📧 Email: info@shaftolimarket.uz<br>
+                📍 Manzil: Toshkent shahri
+            </p>
+        </div>
+    </div>
+
+    <!-- Mahsulot qo'shish formasi -->
+    <div class="add-product-form" id="addProductForm">
+        <h3>Mahsulot qo'shish</h3>
+        <input type="text" id="product-name" placeholder="Mahsulot nomi">
+        <input type="number" id="product-price" placeholder="Narx">
+        <select id="product-currency">
+            <option value="usd">USD</option>
+            <option value="eur">EUR</option>
+            <option value="uzs">UZS</option>
+        </select>
+        <input type="file" id="product-image" accept="image/*">
+        <textarea id="product-description" placeholder="Mahsulot haqida ma'lumot"></textarea>
+        <input type="url" id="product-url" placeholder="Mahsulot havolasi">
+        <button onclick="addProduct()">Qo'shish</button>
+        <button onclick="closeForm()">Yopish</button>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Navbar ishlashi
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Faol linkni o'zgartirish
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Sahifalarni ko'rsatish/yashirish
+                const sectionId = this.getAttribute('data-section');
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Modal oynalarni ochish va yopish funksiyalari
+        function showProductForm() {
+            document.getElementById("addProductForm").style.display = "block";
+            document.getElementById("overlay").style.display = "block";
+        }
+        
+        function closeForm() {
+            document.getElementById("addProductForm").style.display = "none";
+            document.getElementById("overlay").style.display = "none";
+            // Formani tozalash
+            document.getElementById("product-name").value = "";
+            document.getElementById("product-price").value = "";
+            document.getElementById("product-description").value = "";
+            document.getElementById("product-url").value = "";
+            document.getElementById("product-image").value = "";
+        }
+        
+        // Mahsulot qo'shish funksiyasi
+        function addProduct() {
+            let name = document.getElementById("product-name").value;
+            let price = document.getElementById("product-price").value;
+            let currency = document.getElementById("product-currency").value;
+            let imageInput = document.getElementById("product-image");
+            let description = document.getElementById("product-description").value;
+            let url = document.getElementById("product-url").value;
+
+            if (!name || !price || !imageInput.files.length || !description || !url) {
+                alert("Barcha maydonlarni to'ldiring!");
+                return;
+            }
+            
+            let reader = new FileReader();
+            reader.onload = function (e) {
+                // Barcha sahifalarga mahsulot qo'shish
+                const sections = ['home', 'products'];
+                sections.forEach(sectionId => {
+                    let container = document.getElementById(sectionId).querySelector('.container');
+                    let productDiv = document.createElement("div");
+                    productDiv.classList.add("product");
+                    productDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="${name}">
+                        <h3>${name}</h3>
+                        <p><strong>Narx:</strong> ${price} ${currency.toUpperCase()}</p>
+                        <p>${description}</p>
+                        <a href="${url}" target="_blank"><button>SOTIB OLISH</button></a>
+                    `;
+                    container.appendChild(productDiv);
+                });
+                
+                closeForm();
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        }
+        
+        // Overlay bosilganda modal oynalarni yopish
+        document.getElementById("overlay").addEventListener("click", closeForm);
+
+        // Boshlang'ich mahsulotlarni qo'shish
+        function addSampleProducts() {
+            const sampleProducts = [
+                {
+                    name: "Shaftoli",
+                    price: "12,000",
+                    currency: "UZS",
+                    image: "https://images.unsplash.com/photo-1582515073490-39981397c445?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    description: "Tabiiy, shirali va yangi shaftolilar"
+                },
+                {
+                    name: "Olma",
+                    price: "10,000",
+                    currency: "UZS", 
+                    image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    description: "Qizil olmalar, shirin va xushbo'y"
+                },
+                {
+                    name: "Banan",
+                    price: "18,000",
+                    currency: "UZS",
+                    image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    description: "Ekvadordan keltirilgan banan"
+                }
+            ];
+
+            sampleProducts.forEach(product => {
+                const sections = ['home', 'products'];
+                sections.forEach(sectionId => {
+                    let container = document.getElementById(sectionId).querySelector('.container');
+                    let productDiv = document.createElement("div");
+                    productDiv.classList.add("product");
+                    productDiv.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p><strong>Narx:</strong> ${product.price} ${product.currency}</p>
+                        <p>${product.description}</p>
+                        <a href="#" target="_blank"><button>SOTIB OLISH</button></a>
+                    `;
+                    container.appendChild(productDiv);
+                });
+            });
+        }
+
+        // Sahifa yuklanganda namuna mahsulotlarni qo'shish
+        document.addEventListener('DOMContentLoaded', addSampleProducts);
+    </script>
+</body>
+</html>
